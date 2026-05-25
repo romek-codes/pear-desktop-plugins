@@ -10,10 +10,9 @@
       systems = lib.systems.flakeExposed;
       forAllSystems = lib.genAttrs systems;
 
-      pluginNames = [
-        "better-fullscreen"
-        "keyboard-hints"
-      ];
+      pluginNames = lib.attrNames (
+        lib.filterAttrs (_name: type: type == "directory") (builtins.readDir ./plugins)
+      );
 
       mkPearDesktopWithPlugins =
         pkgs: pluginSource:

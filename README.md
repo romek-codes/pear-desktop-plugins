@@ -87,9 +87,7 @@ Use it like this:
 3. Run `scripts/install-into-pear.sh /path/to/pear-desktop`.
 4. Build Pear Desktop using its normal documented `pnpm` commands.
 
-The helper script copies:
-- `plugins/better-fullscreen` to `src/plugins/better-fullscreen`
-- `plugins/keyboard-hints` to `src/plugins/keyboard-hints`
+The helper script copies every plugin directory from `plugins/` into `src/plugins/`.
 
 After that, build Pear Desktop normally for your platform.
 
