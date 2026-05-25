@@ -2,9 +2,23 @@
 
 Standalone source repo for custom Pear Desktop / YouTube Music plugins.
 
-Current plugins:
-- `better-fullscreen`
-- `keyboard-hints`
+## Plugin Showcase
+
+### Better Fullscreen
+
+- Plugin ID: `better-fullscreen`
+- What it does: adds a cleaner custom fullscreen mode for YouTube Music
+- Activation: press `f`
+
+![Better Fullscreen screenshot](docs/screenshots/better-fullscreen.png)
+
+### Keyboard Hints
+
+- Plugin ID: `keyboard-hints`
+- What it does: shows keyboard shortcut hints directly in the app UI
+- Activation: press `Ctrl+f`
+
+![Keyboard Hints screenshot](docs/screenshots/keyboard-hints.png)
 
 Important:
 - Pear Desktop plugins are build-time integrations, not runtime drop-ins.
@@ -26,8 +40,6 @@ This repo is a flake. It exposes:
 - `packages.<system>.default`: patched `pear-desktop`
 - `packages.<system>.pear-desktop`: same package, explicit name
 - `overlays.default`: overlay exposing `pear-desktop-with-plugins`
-- `lib.mkPearDesktopWithPlugins`: helper for custom wiring
-- `lib.pluginSource`: repo source path
 
 For most setups, the package output is enough.
 
@@ -60,15 +72,6 @@ Example overlay usage:
   nixpkgs.overlays = [ inputs.pear-desktop-plugins.overlays.default ];
 
   programs.pear-desktop.package = pkgs.pear-desktop-with-plugins;
-}
-```
-
-Example custom helper usage:
-
-```nix
-{ pkgs, inputs, ... }:
-{
-  programs.pear-desktop.package = inputs.pear-desktop-plugins.lib.mkPearDesktopWithPlugins pkgs inputs.pear-desktop-plugins.lib.pluginSource;
 }
 ```
 
