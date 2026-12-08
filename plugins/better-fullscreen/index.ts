@@ -1015,9 +1015,10 @@ const renderer = createRenderer<
     };
 
     const fetchKey = `${info.videoId}:${info.title}:${info.artist}:${info.songDuration}`;
-    if (this.lyricsFetchKey === fetchKey && this.lyricsResult) {
+    // Same song already looked up: don't search again, even if it found no lyrics.
+    if (this.lyricsFetchKey === fetchKey) {
       this.renderFullscreenLyrics();
-      return true;
+      return Boolean(this.lyricsResult);
     }
 
     this.lyricsFetchKey = fetchKey;
